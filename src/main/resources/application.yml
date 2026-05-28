@@ -15,4 +15,14 @@ spring:
 
 app:
   data:
-    reload-enabled: false
+    file-path: data/vietnam_address_data_V1.json
+  security:
+    api-key: ${API_KEY:default-key}
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:*}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
