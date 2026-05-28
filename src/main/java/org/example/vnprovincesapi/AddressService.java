@@ -20,9 +20,9 @@ public class AddressService {
     private final ProvinceRepository provinceRepository;
     private final WardRepository wardRepository;
 
-    /*
-    * Get all provinces
-    * */
+    /**
+     * Lấy danh sách tất cả tỉnh/thành phố.
+     */
     public ResponseEntity<ApiResponse<List<Province>>> getAllProvinces() {
         var provinces = provinceRepository.findAll();
         if (provinces.isEmpty()) {
@@ -31,19 +31,19 @@ public class AddressService {
         return ResponseEntity.ok(ApiResponse.success(provinces));
     }
 
-    /*
-    * Get province by province_code
-    * */
+    /**
+     * Lấy chi tiết tỉnh/thành phố theo mã code.
+     */
     public ResponseEntity<ApiResponse<Province>> getProvinceByCode(String code) {
-        var province = provinceRepository.findByCode(code)
+        var province = provinceRepository.findById(code)
                 .orElseThrow(() -> new AppException(ErrorCode.PROVINCE_NOT_FOUND));
 
         return ResponseEntity.ok(ApiResponse.success(province));
     }
 
-    /*
-    * Get province by province_code_name
-    * */
+    /**
+     * Lấy chi tiết tỉnh/thành phố theo code name.
+     */
     public ResponseEntity<ApiResponse<Province>> getProvinceByCodeName(String codeName) {
         var province = provinceRepository.findByCodeName(codeName)
                 .orElseThrow(() -> new AppException(ErrorCode.PROVINCE_NOT_FOUND));
@@ -51,9 +51,9 @@ public class AddressService {
         return ResponseEntity.ok(ApiResponse.success(province));
     }
 
-    /*
-    * Get wards by province_code
-    * */
+    /**
+     * Lấy danh sách phường/xã theo mã tỉnh/thành phố.
+     */
     public ResponseEntity<ApiResponse<List<Ward>>> getWardsByProvinceCode(String code) {
         var wards = wardRepository.findByProvinceCode(code);
         if (wards.isEmpty()) {

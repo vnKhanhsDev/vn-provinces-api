@@ -7,7 +7,6 @@ import java.util.Optional;
 
 public interface ProvinceRepository extends JpaRepository<Province, String> {
 
-    Optional<Province> findByCode(String code);
     Optional<Province> findByCodeName(String codeName);
 
 }
