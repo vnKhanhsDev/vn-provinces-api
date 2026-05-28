@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 @NoArgsConstructor
 public enum ErrorCode {
 
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Invalid or missing API key"),
     PROVINCE_NOT_FOUND(HttpStatus.NOT_FOUND, "Province not found"),
     WARD_NOT_FOUND(HttpStatus.NOT_FOUND, "Ward not found")
 
